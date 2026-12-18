@@ -24,3 +24,17 @@ export const loginSchema = z.object({
     password: z.string("La contraseña es obligatoria")
         .min(1, "La contraseña es obligatoria")
 })
+
+export const ROLES = ["user", "admin"]
+
+export const userUpdateSchema = z.object({
+    nombre: z.string("El nombre debe ser un texto")
+        .trim()
+        .min(3, "El nombre debe tener al menos 3 caracteres")
+        .optional(),
+    rol: z.enum(ROLES, "Rol inválido").optional()
+})
+    // los dos campos son opcionales, pero si no viene ninguno no hay nada que editar
+    .refine((datos) => datos.nombre !== undefined || datos.rol !== undefined, {
+        error: "Tenés que mandar el nombre o el rol para editar"
+    })

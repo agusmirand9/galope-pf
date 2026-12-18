@@ -21,3 +21,14 @@ export function validateToken(req, res, next) {
 
 
 }
+
+// recibe la lista de roles permitidos y devuelve el middleware, así lo reuso en cualquier ruta
+export function validateRoles(roles) {
+    return (req, res, next) => {
+        if (roles.includes(req.user.rol)) {
+            return next()
+        }
+        // uso 403 y no 401: ya sé quién es por el token, pero no tiene permiso
+        res.status(403).json({ message: "No tenés permiso para realizar esta acción" })
+    }
+}
