@@ -23,6 +23,9 @@ const EditarViaje = lazy(() => import("./pages/viajes/EditarViaje.jsx"))
 const NuevoAviso = lazy(() => import("./pages/avisos/NuevoAviso.jsx"))
 const AdminLayout = lazy(() => import("./pages/admin/AdminLayout.jsx"))
 const Usuarios = lazy(() => import("./pages/admin/Usuarios.jsx"))
+const Lugares = lazy(() => import("./pages/admin/Lugares.jsx"))
+const NuevoLugar = lazy(() => import("./pages/admin/NuevoLugar.jsx"))
+const EditarLugar = lazy(() => import("./pages/admin/EditarLugar.jsx"))
 
 
 
@@ -63,6 +66,9 @@ const router = createBrowserRouter([
                                 children: [
                                     { index: true, element: <Navigate to="usuarios" replace /> },
                                     { path: "usuarios", element: <Usuarios /> },
+                                    { path: "lugares", element: <Lugares /> },
+                                    { path: "lugares/nuevo", element: <NuevoLugar /> },
+                                    { path: "lugares/:id/editar", element: <EditarLugar /> },
                                 ],
                             },
                         ],
