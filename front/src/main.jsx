@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { StrictMode, lazy } from "react"
 import { createRoot } from "react-dom/client"
-import { createBrowserRouter } from "react-router"
+import { createBrowserRouter, Navigate } from "react-router"
 import { RouterProvider } from "react-router/dom"
 import "./index.css"
 import SessionProvider from "./context/SessionProvider.jsx"
@@ -21,6 +21,8 @@ const NuevoViaje = lazy(() => import("./pages/viajes/NuevoViaje.jsx"))
 const DetalleViaje = lazy(() => import("./pages/viajes/DetalleViaje.jsx"))
 const EditarViaje = lazy(() => import("./pages/viajes/EditarViaje.jsx"))
 const NuevoAviso = lazy(() => import("./pages/avisos/NuevoAviso.jsx"))
+const AdminLayout = lazy(() => import("./pages/admin/AdminLayout.jsx"))
+const Usuarios = lazy(() => import("./pages/admin/Usuarios.jsx"))
 
 
 
@@ -48,6 +50,21 @@ const router = createBrowserRouter([
                             { path: "viajes/nuevo", element: <NuevoViaje /> },
                             { path: "viajes/:id", element: <DetalleViaje /> },
                             { path: "viajes/:id/editar", element: <EditarViaje /> },
+                        ],
+                    },
+
+                    // backoffice: solo entra el admin
+                    {
+                        element: <ProtectedRoute roles={["admin"]} />,
+                        children: [
+                            {
+                                path: "admin",
+                                element: <AdminLayout />,
+                                children: [
+                                    { index: true, element: <Navigate to="usuarios" replace /> },
+                                    { path: "usuarios", element: <Usuarios /> },
+                                ],
+                            },
                         ],
                     },
 
