@@ -1,5 +1,5 @@
 import { Link, NavLink, useLocation } from "react-router"
-import { Route, TriangleAlert, User } from "lucide-react"
+import { Route, ShieldCheck, TriangleAlert, User } from "lucide-react"
 import { useSession } from "../context/session.context.js"
 import logo from "../assets/logo.png"
 
@@ -19,6 +19,11 @@ export default function Nav() {
     const { usuario } = useSession()
     const { pathname } = useLocation()
 
+    // el link Admin lo calculo acá porque depende de quién está logueada
+    const linksVisibles = usuario?.rol === "admin"
+        ? [...links, { to: "/admin", label: "Admin", Icon: ShieldCheck }]
+        : links
+
     // en la landing los links son siempre los mismos; en el resto de la app, si hay sesión, los de la app
     const enLanding = pathname === "/"
     const linksApp = usuario && !enLanding
@@ -33,7 +38,7 @@ export default function Nav() {
 
                     {linksApp ? (
                         <nav className="hidden items-center gap-4 text-sm md:flex">
-                            {links.map(({ to, label }) => (
+                            {linksVisibles.map(({ to, label }) => (
                                 <NavLink key={to} to={to} className={linkClass}>{label}</NavLink>
                             ))}
                         </nav>
@@ -80,7 +85,7 @@ export default function Nav() {
 
             {usuario && (
                 <nav className="fixed inset-x-0 bottom-0 flex justify-around border-t border-marron/15 bg-celeste-claro py-3 md:hidden">
-                    {links.map(({ to, label, Icon }) => (
+                    {linksVisibles.map(({ to, label, Icon }) => (
                         <NavLink key={to} to={to} className={mobileLinkClass}>
                             <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
                             {label}
