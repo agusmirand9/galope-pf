@@ -6,6 +6,7 @@ import { handleError } from "./utils/handleError.js"
 import usersRoutes from "./routes/users.route.js"
 import tripsRoutes from "./routes/trips.route.js"
 import alertsRoutes from "./routes/alerts.route.js"
+import placesRoutes from "./routes/places.route.js"
 
 
 const app = express()
@@ -23,6 +24,7 @@ app.get("/api", (req, res) => {
 app.use(usersRoutes)
 app.use(tripsRoutes)
 app.use(alertsRoutes)
+app.use(placesRoutes)
 
 app.use((req, res) => {
     res.status(404).json({ message: "Ruta no encontrada" })
