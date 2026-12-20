@@ -1,11 +1,12 @@
 import { Link, NavLink, useLocation } from "react-router"
-import { Route, ShieldCheck, TriangleAlert, User } from "lucide-react"
+import { MapPin, Route, ShieldCheck, TriangleAlert, User } from "lucide-react"
 import { useSession } from "../context/session.context.js"
 import logo from "../assets/logo.png"
 
 const links = [
     { to: "/viajes", label: "Viajes", Icon: Route },
     { to: "/avisos", label: "Avisos", Icon: TriangleAlert },
+    { to: "/lugares", label: "Lugares", Icon: MapPin },
     { to: "/perfil", label: "Perfil", Icon: User },
 ]
 
@@ -51,6 +52,9 @@ export default function Nav() {
                                 <a href="/#avisos" className="text-marron/70 transition hover:text-marron">
                                     Avisos
                                 </a>
+                                <Link to="/lugares" className="text-marron/70 transition hover:text-marron">
+                                    Lugares
+                                </Link>
                                 <a href="/#comunidad" className="text-marron/70 transition hover:text-marron">
                                     Comunidad
                                 </a>

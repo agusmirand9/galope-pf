@@ -26,6 +26,7 @@ const Usuarios = lazy(() => import("./pages/admin/Usuarios.jsx"))
 const Lugares = lazy(() => import("./pages/admin/Lugares.jsx"))
 const NuevoLugar = lazy(() => import("./pages/admin/NuevoLugar.jsx"))
 const EditarLugar = lazy(() => import("./pages/admin/EditarLugar.jsx"))
+const LugaresPublicos = lazy(() => import("./pages/lugares/Lugares.jsx"))
 
 
 
@@ -41,6 +42,7 @@ const router = createBrowserRouter([
                     { index: true, element: <Home /> },
                     { path: "login", element: <Login /> },
                     { path: "register", element: <Register /> },
+                    { path: "lugares", element: <LugaresPublicos /> },
 
                     // privadas
                     {
