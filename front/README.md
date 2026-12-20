@@ -21,6 +21,18 @@ Requisitos: Node.js 22.22 o superior y la API corriendo (ver `../back/README.md`
    ```
    La app se abre en `http://localhost:5173`.
 
+## Rutas
+
+| Tipo | Rutas |
+|---|---|
+| Públicas | `/`, `/login`, `/register`, `/lugares` |
+| Con sesión | `/viajes`, `/viajes/nuevo`, `/viajes/:id`, `/viajes/:id/editar`, `/avisos`, `/avisos/nuevo`, `/perfil` |
+| Solo admin | `/admin/usuarios`, `/admin/lugares`, `/admin/lugares/nuevo`, `/admin/lugares/:id/editar` |
+
+Las rutas con sesión están envueltas en `ProtectedRoute`: si no hay sesión, manda al login.
+Las de admin usan `ProtectedRoute roles={["admin"]}`: si el usuario no es admin, lo manda a
+`/viajes`. La seguridad real está en la API, que vuelve a revisar el token y el rol en cada pedido.
+
 ## Estructura
 
 ```
@@ -28,9 +40,9 @@ src/
 ├── components/   piezas reutilizables (Button, Nav, formularios, tarjetas...)
 ├── context/      sesión del usuario (Context API)
 ├── hooks/        useTrip, useGeolocation
-├── pages/        una por pantalla (auth, viajes, avisos, perfil, home)
+├── pages/        una por pantalla (auth, viajes, avisos, lugares, admin, perfil, home)
 ├── schemas/      esquemas de Zod, los mismos que usa la API
 ├── services/     toda la comunicación con la API (las vistas no hacen fetch)
-├── utils/        formato de fechas, destinos, almacenamiento local
+├── utils/        formato de fechas, destinos, categorías, almacenamiento local
 └── main.jsx      rutas de la aplicación
 ```
